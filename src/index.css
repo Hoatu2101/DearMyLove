@@ -36,8 +36,8 @@ a span{display:block;font:30px/1 Arial;animation:float 2s ease infinite}
 article{display:flex;gap:9vw;justify-content:center;align-items:center;min-height:88svh;padding:70px 6%;opacity:0;translate:0 46px;transition:opacity 1s,translate 1.2s}
 article.visible{opacity:1;translate:none}
 article:nth-child(even){flex-direction:row-reverse}
-article figure{transform:rotate(-5deg);width:min(30vw,380px)}
-article:nth-child(even) figure{transform:rotate(5deg)}
+article figure{width:min(30vw,380px)}
+
 article div{width:min(43vw,560px);text-align:center;font-size:clamp(24px,2.5vw,42px);line-height:1.48;font-style:italic;opacity:0;transition:opacity 1s .4s}
 .visible div{opacity:1}
 b,footer{display:block;color:#df668d;text-align:center;font-size:42px}
@@ -60,7 +60,7 @@ figure span{font-size:16px}
 
 i,i:nth-child(3n){font-size:22px}
 article,article:nth-child(even){flex-direction:column;gap:28px}
-article figure{width:min(62vw,32svh);padding:9px 9px 0}
+article figure{width:min(80vw,51svh)}
 article div{width:100%;font-size:22px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
@@ -95,18 +95,18 @@ article div{width:100%;font-size:22px}
 .strand button > span[aria-hidden]{font-size:3.8cqw}
 .strand:before,.strand:after{font-size:5cqw;top:575%}
 }
-#album dialog img{animation:enter .35s ease-out}
+#album dialog>img{animation:enter .35s ease-out}
 body:has(dialog[open]){overflow:hidden}
 dialog{background:transparent;border:none;padding:0;color:white}
 dialog::backdrop{background:#241429db}
-#album dialog img{width:90vw;height:75svh;aspect-ratio:auto;object-fit:contain}
+#album dialog>img{width:90vw;height:75svh;aspect-ratio:auto;object-fit:contain}
 #album dialog div{margin:16px auto;display:flex;align-items:center;justify-content:center;gap:14px}
 #album dialog button{border-radius:50%;width:44px;height:44px;font-size:22px;color:#993c63}
 
 
 .portraitCrop{display:block;position:relative;overflow:hidden;width:100%;aspect-ratio:4/5}
 .portraitCrop img{position:absolute;left:0;height:auto;aspect-ratio:auto;animation:none}
-dialog .portraitCrop{width:min(90vw,60svh);margin:auto;animation:enter .35s ease-out}
+#album dialog .portraitCrop{width:min(90vw,56dvh);margin:auto;animation:enter .35s ease-out}
 
 .entry{position:absolute;bottom:5%;display:flex;align-items:center;gap:20px}
 .launch,.journey button{border:0;background:#fff;color:#953d62;border-radius:40px;padding:13px 18px;font:600 14px Arial;cursor:pointer;box-shadow:0 6px 24px #79485c20}
@@ -116,8 +116,21 @@ dialog .portraitCrop{width:min(90vw,60svh);margin:auto;animation:enter .35s ease
 .journey nav,.transport,.scene{display:flex;align-items:center;justify-content:center;gap:12px}
 .journey nav{justify-content:space-between}
 .scene{gap:7vw;animation:enter .8s ease-out}
-.print{width:min(37vw,49vh);padding:10px 10px 26px;background:white;box-shadow:0 14px 44px #65394c30;rotate:-4deg;animation:float 5s infinite ease-in-out}
-.print img{object-fit:contain;background:#fff9fb}
+.print{width:min(38vw,52svh)}
+.print,article figure{display:flex;flex-direction:column;align-items:center;flex-shrink:0;background:transparent;box-shadow:none;padding:0;transform:none;rotate:0deg;animation:none}
+
+article figure:before{display:none}
+.print>img,.print>.portraitCrop,article figure>img{
+  width:auto;max-width:100%;height:auto;max-height:58svh;aspect-ratio:auto;
+  padding:clamp(6px,.75vw,11px);background:white;border-radius:5px;
+  box-shadow:0 12px 32px #61334526;object-fit:contain
+}
+.print>.portraitCrop{width:100%;aspect-ratio:4/5;padding:0;outline:7px solid white}
+article figure>span{margin-top:6px;font-size:22px}
+#album dialog{max-width:100vw;padding:0}
+#album dialog .portraitCrop img{height:auto;max-width:none;animation:none}
+
+#album dialog>img{margin:auto}
 .story{width:min(42vw,560px);text-align:center}
 .story p{font-size:clamp(22px,2.4vw,40px);line-height:1.5;text-wrap:balance}
 .transport{flex-wrap:wrap;width:min(94%,460px);margin:auto;font:14px Arial}
@@ -127,7 +140,7 @@ dialog .portraitCrop{width:min(90vw,60svh);margin:auto;animation:enter .35s ease
 .entry{bottom:2%;gap:14px}
 .entry a,.entry button,.journey button{font-size:12px}
 .scene{flex-direction:column;gap:4vh}
-.print{width:min(58vw,30svh);padding:6px 6px 15px}
+.print{width:min(78vw,46svh)}
 .story{width:100%}
 .story p{font-size:clamp(17px,2.5svh,24px)}
 .story small{font-size:10px}
@@ -193,7 +206,7 @@ dialog .portraitCrop{width:min(90vw,60svh);margin:auto;animation:enter .35s ease
   .journey[open]{padding:max(10px,env(safe-area-inset-top)) 4vw max(14px,env(safe-area-inset-bottom))}
   .journey button{min-width:44px}
   .scene{padding:14px 0;gap:3.5svh}
-  .print{width:min(64vw,33svh)}
+  .print{width:min(82vw,51svh)} .print>img{max-height:42svh} .print>.portraitCrop{width:min(100%,32svh)} article figure>img{max-height:48svh}
   .story p{margin-top:10px;font-size:clamp(16px,min(5vw,2.65svh),23px)}
   .story small{letter-spacing:.14em}
   .transport{padding-top:8px}
@@ -205,7 +218,7 @@ dialog .portraitCrop{width:min(90vw,60svh);margin:auto;animation:enter .35s ease
 @media(max-height:510px) and (orientation:landscape){
   .journey[open]{padding:6px max(4vw,env(safe-area-inset-left),env(safe-area-inset-right))}
   .scene{flex-direction:row;padding:6px;gap:6vw}
-  .print{width:36dvh}
+  .print{width:min(36vw,55dvh)} .print>img{max-height:50dvh} .print>.portraitCrop{width:min(100%,36dvh)}
   .story{width:54vw}
   .story p{font-size:16px;line-height:1.32}
   .transport{gap:4px;padding:0}
@@ -246,3 +259,5 @@ dialog .portraitCrop{width:min(90vw,60svh);margin:auto;animation:enter .35s ease
 .passPopup .launch{width:100%;margin-top:16px}
 .passPopup [role=status]:not(:empty){display:block;margin-top:8px;color:#9e234a}
 .closePass{position:absolute;right:6px;top:4px;width:44px;font-size:26px}
+
+
