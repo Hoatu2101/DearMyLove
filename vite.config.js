@@ -1,11 +1,12 @@
-﻿import react from '@vitejs/plugin-react'
+﻿import { previewCode } from './access.js'
+import react from '@vitejs/plugin-react'
 import { defineConfig, loadEnv } from 'vite'
 import { randomBytes } from 'node:crypto'
 
 const release = Date.parse('2026-12-27T20:00:00+07:00')
 
 export default defineConfig(({mode})=>{
-  const {PREVIEW_CODE} = loadEnv(mode,process.cwd(),'PREVIEW_')
+  const PREVIEW_CODE = previewCode(loadEnv(mode,process.cwd(),'PREVIEW_').PREVIEW_CODE)
   const token = randomBytes(32).toString('hex')
   function install(server){
     const attempts = new Map()
@@ -22,12 +23,14 @@ export default defineConfig(({mode})=>{
           const old=attempts.get(ip)
           const state=old?.until>now?old:{until:now+60000,count:0}
           attempts.set(ip,state)
-          if(++state.count>8) res.statusCode=429
+          if(!PREVIEW_CODE) res.statusCode=503
+          else if(!req.headers['x-preview-code']) res.statusCode=400
+          else if(++state.count>8) res.statusCode=429
           else if(PREVIEW_CODE && req.headers['x-preview-code']===PREVIEW_CODE){
             res.setHeader('Set-Cookie','anniversary='+token+'; HttpOnly; SameSite=Strict; Path=/')
             attempts.delete(ip)
             open=true
-          }
+          } else res.statusCode=401
         }
         return res.end(JSON.stringify({now,release,open}))
       }
@@ -40,4 +43,5 @@ export default defineConfig(({mode})=>{
   }
   return {plugins:[react(),{name:'anniversary',configureServer:install,configurePreviewServer:install}]}
 })
+
 

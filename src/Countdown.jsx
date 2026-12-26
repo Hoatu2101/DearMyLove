@@ -51,9 +51,16 @@ export default function Countdown(){
     try{
       const response=await fetch('/api/countdown',{method:'POST',headers:{'X-Preview-Code':code}})
       const data=await response.json()
-      if(data.open) setOpen(true)
-      else if(response.status===503) setMessage('Chưa cấu hình mật mã trên máy chủ.')
-      else setMessage(response.status===429?'Thử lại sau một phút nhé.':'Mật mã chưa đúng rồi.')
+      if(response.ok && data.open) setOpen(true)
+      else {
+        const errors={
+          400:'Máy chủ chưa nhận được mật mã. Thử tải lại trang nhé.',
+          401:'Mật mã chưa đúng rồi.',
+          429:'Thử lại sau một phút nhé.',
+          503:'Mật mã trên máy chủ chưa được cấu hình đúng 6 chữ số.'
+        }
+        setMessage(errors[response.status] || 'Chưa xác nhận được mật mã. Thử tải lại trang nhé.')
+      }
     }catch{setMessage('Chưa kết nối được, thử lại nhé.')}
   }
   if(open) return <Suspense fallback={<main className="gate">Đang mở thư…</main>}><App/></Suspense>
@@ -86,6 +93,7 @@ export default function Countdown(){
     </dialog>
   </main>
 }
+
 
 
 
