@@ -52,6 +52,7 @@ export default function Countdown(){
       const response=await fetch('/api/countdown',{method:'POST',headers:{'X-Preview-Code':code}})
       const data=await response.json()
       if(data.open) setOpen(true)
+      else if(response.status===503) setMessage('Chưa cấu hình mật mã trên máy chủ.')
       else setMessage(response.status===429?'Thử lại sau một phút nhé.':'Mật mã chưa đúng rồi.')
     }catch{setMessage('Chưa kết nối được, thử lại nhé.')}
   }
@@ -85,6 +86,7 @@ export default function Countdown(){
     </dialog>
   </main>
 }
+
 
 
 
